@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 vodič za početnike</title>
+<meta name="claude:search" content="Vodič za početnike u Path of Exile 2 na srpskom jeziku, za sada za klase Ranger i Witch. Objašnjava ascendancy klase, osnovne pojmove, jednostavan build, leveling kroz aktove, opremu, česte greške i savete za borbu, uz checklistu koja se pamti. Tamna, šumsko-zelena tema sa bronzanim akcentima i ilustracijom luka pod mesecom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1d17;--bg2:#15281f;--panel:#1b3227;--line:#2e4a3c;--ink:#ede6d6;--mute:#b4ad9c;--gold:#d2ab62;--gold2:#f0d49a;--ember:#e0704a;--tip:#7fc79a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;color:var(--gold2);margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(26px,4vw,36px)}
+h3{font-size:20px;color:var(--gold)}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--gold2)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.en{color:var(--gold2);font-weight:600}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(15,29,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+.scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px;font-weight:600}
+.scroll a:hover{color:var(--ink)}
+.scroll a.on{color:var(--bg);background:var(--gold)}
+
+/* hero */
+header{background:linear-gradient(180deg,#0b1712,var(--bg2));border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:40px 20px 32px}
+.hero svg{width:100%;height:auto;max-height:440px;display:block}
+.hero svg[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.meta span{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.meta b{color:var(--gold2)}
+.lead{font-size:19px;color:var(--ink)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.picker button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer}
+.picker button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.picker button:disabled{cursor:not-allowed;opacity:.55}
+.picker small{display:block;font-size:13px;font-weight:400}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}.hero svg{max-height:260px;order:-1}}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul,ol{padding-left:1.2em;margin:0 0 1em}
+li{margin:.25em 0}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.pm{grid-template-columns:1fr}}
+.plus li::marker{content:"+  ";color:var(--tip);font-weight:700}
+.minus li::marker{content:"–  ";color:var(--ember);font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold);color:var(--bg);margin-left:6px;vertical-align:middle;font-family:"Source Sans 3",sans-serif}
+
+.box{border-radius:10px;padding:14px 16px;margin:16px 0;border:1px solid;max-width:80ch}
+.box b:first-child{display:block;margin-bottom:2px}
+.tip{background:rgba(127,199,154,.09);border-color:rgba(127,199,154,.45)}
+.tip b:first-child{color:var(--tip)}
+.warn{background:rgba(224,112,74,.1);border-color:rgba(224,112,74,.5)}
+.warn b:first-child{color:var(--ember)}
+.check{background:rgba(210,171,98,.08);border-color:rgba(210,171,98,.45)}
+.check b:first-child{color:var(--gold)}
+
+dl.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:0}
+dl.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+dt{font-weight:700;color:var(--gold2)}
+dd{margin:4px 0 0;color:var(--ink)}
+
+/* phases (steps) */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s}
+.steps .card{position:relative;padding-top:44px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+
+/* priority bars */
+.prio{display:grid;gap:8px;max-width:760px}
+.prio div{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:12px;align-items:center;font-size:15px}
+.prio i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+@media(max-width:520px){.prio div{grid-template-columns:1fr;gap:4px}}
+
+/* accordion */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary h3{margin:0}
+summary .prog{font-size:14px;color:var(--mute);white-space:nowrap}
+summary::after{content:"+";font-size:24px;color:var(--gold);line-height:1}
+details[open] summary::after{content:"–"}
+.dbody{padding:0 20px 18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 20px;max-width:760px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+
+ol.mist{counter-reset:m;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+ol.mist li{counter-increment:m;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative;margin:0}
+ol.mist li::before{content:counter(m);position:absolute;left:16px;top:12px;font:700 22px Cinzel,serif;color:var(--ember)}
+
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.links a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.links a b{color:var(--gold2);display:block}
+.links a span{font-size:15px;color:var(--mute)}
+.links a:hover{border-color:var(--gold)}
+
+footer{padding:32px 0 60px;color:var(--mute);font-size:14px}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--panel);color:var(--gold2);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+#top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <div class="meta"><span>Verzija igre: <b>1.0.0</b></span><span>Ažurirano: <b>13. dec 2026.</b></span></div>
+      <h1 id="title">Ranger: vodič za potpune početnike</h1>
+      <p class="lead" id="lead">Sve što ti treba za prve sate u Path of Exile 2: šta Ranger radi, koji build da igraš, kako da pređeš kampanju i koje greške da izbegneš.</p>
+      <div class="picker" id="picker" role="group" aria-label="Izbor klase"></div>
+    </div>
+    <svg class="art" data-c="witch" hidden viewBox="0 0 520 440" role="img" aria-label="Ilustracija: vešticin štap sa zelenom chaos kuglom i lebdeća lobanja pod mesecom">
+      <defs>
+        <radialGradient id="wmoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6e7c2"/><stop offset=".7" stop-color="#d9bb7c"/><stop offset="1" stop-color="#d9bb7c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="orb" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#eaffc8"/><stop offset=".45" stop-color="#8fdc5a"/><stop offset="1" stop-color="#2c6b1e"/></radialGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fdc5a" stop-opacity=".45"/><stop offset="1" stop-color="#8fdc5a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="380" cy="120" r="90" fill="url(#wmoon)"/>
+      <g fill="#0b1712">
+        <path d="M0 440V330l30-60 30 60 20-90 26 90 24-50 24 50 30-110 34 110 22-60 26 60V440z"/>
+        <path d="M250 440V340l22-70 22 70 20-40 24 40 30-120 32 120 26-80 28 80 22-50 22 50 22-90V440z"/>
+      </g>
+      <path d="M0 440v-60l40-40 40 40 40-30 50 30 60-20 60 25 60-25 60 20 60-30 50 30v80z" fill="#132a20"/>
+      <circle cx="232" cy="96" r="110" fill="url(#glow)"/>
+      <!-- staff -->
+      <path d="M190 420 C205 330 196 250 214 170 C220 140 222 128 226 120" fill="none" stroke="#6b4b22" stroke-width="14" stroke-linecap="round"/>
+      <path d="M190 420 C205 330 196 250 214 170" fill="none" stroke="#d2ab62" stroke-width="3" opacity=".7"/>
+      <path d="M226 124 C190 110 186 70 206 50 M226 124 C268 112 274 72 256 50 M226 124 C230 90 226 66 232 40" fill="none" stroke="#d2ab62" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="232" cy="86" r="32" fill="url(#orb)"/>
+      <circle cx="222" cy="76" r="8" fill="#f4ffe4" opacity=".8"/>
+      <!-- skull -->
+      <g transform="translate(372 270)">
+        <ellipse cx="0" cy="0" rx="44" ry="40" fill="#ede6d6"/>
+        <rect x="-24" y="26" width="48" height="26" rx="8" fill="#ede6d6"/>
+        <ellipse cx="-16" cy="2" rx="11" ry="13" fill="#0b1712"/><ellipse cx="16" cy="2" rx="11" ry="13" fill="#0b1712"/>
+        <circle cx="-16" cy="4" r="4" fill="#8fdc5a"/><circle cx="16" cy="4" r="4" fill="#8fdc5a"/>
+        <path d="M-5 24 L0 14 L5 24z" fill="#0b1712"/>
+        <path d="M-14 36v14M-5 36v14M5 36v14M14 36v14" stroke="#0b1712" stroke-width="3"/>
+      </g>
+      <!-- wisps -->
+      <g fill="#8fdc5a">
+        <circle cx="300" cy="190" r="6" opacity=".8"/><circle cx="328" cy="214" r="4" opacity=".6"/><circle cx="150" cy="150" r="5" opacity=".7"/><circle cx="440" cy="330" r="5" opacity=".6"/><circle cx="120" cy="250" r="3" opacity=".5"/>
+      </g>
+      <path d="M262 100 C300 140 290 200 330 230" fill="none" stroke="#8fdc5a" stroke-width="3" opacity=".5" stroke-dasharray="2 10" stroke-linecap="round"/>
+    </svg>
+    <svg class="art" data-c="ranger" viewBox="0 0 520 440" role="img" aria-label="Ilustracija: napet luk sa strelom pod punim mesecom iznad borove šume">
+      <defs>
+        <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6e7c2"/><stop offset=".7" stop-color="#d9bb7c"/><stop offset="1" stop-color="#d9bb7c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d2ab62" stop-opacity=".35"/><stop offset="1" stop-color="#d2ab62" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0d49a"/><stop offset=".5" stop-color="#b8863f"/><stop offset="1" stop-color="#f0d49a"/></linearGradient>
+      </defs>
+      <circle cx="300" cy="170" r="190" fill="url(#halo)"/>
+      <circle cx="300" cy="170" r="118" fill="url(#moon)"/>
+      <circle cx="270" cy="150" r="14" fill="#c9a76a" opacity=".35"/><circle cx="335" cy="205" r="20" fill="#c9a76a" opacity=".3"/><circle cx="320" cy="120" r="8" fill="#c9a76a" opacity=".35"/>
+      <g fill="#0b1712">
+        <path d="M0 440V330l30-60 30 60 20-90 26 90 24-50 24 50 30-110 34 110 22-60 26 60V440z"/>
+        <path d="M250 440V340l22-70 22 70 20-40 24 40 30-120 32 120 26-80 28 80 22-50 22 50 22-90V440z"/>
+      </g>
+      <g fill="#132a20">
+        <path d="M0 440v-60l40-40 40 40 40-30 50 30 60-20 60 25 60-25 60 20 60-30 50 30v80z"/>
+      </g>
+      <!-- bow -->
+      <path d="M150 60 Q60 220 150 380" fill="none" stroke="url(#bow)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M150 60 Q130 220 150 380" fill="none" stroke="#3b2a14" stroke-width="3" opacity=".6"/>
+      <rect x="92" y="205" width="22" height="30" rx="6" fill="#6b4b22" stroke="#f0d49a" stroke-width="2"/>
+      <!-- string -->
+      <path d="M150 60 L42 220 L150 380" fill="none" stroke="#ede6d6" stroke-width="2"/>
+      <!-- arrow -->
+      <line x1="42" y1="220" x2="470" y2="220" stroke="#ede6d6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M470 206 L506 220 L470 234 L478 220z" fill="#f0d49a"/>
+      <path d="M42 220 l-16 -14 h22 l12 14z M42 220 l-16 14 h22 l12 -14z" fill="#e0704a"/>
+      <path d="M180 220 H460" stroke="#f0d49a" stroke-width="10" opacity=".18" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Sadržaj"><div class="wrap scroll" id="toc"></div></nav>
+
+<main id="content"></main>
+
+<footer><div class="wrap">
+  <p>Nezvanični vodič napravljen od strane igrača, za igrače. Path of Exile 2 je igra kompanije Grinding Gear Games. Igra se menja sa svakim patchom: proveri brojke u igri i u zvaničnim patch notes pre nego što se osloniš na njih.</p>
+</div></footer>
+
+<button id="top" aria-label="Nazad na vrh">↑</button>
+
+<script>
+{
+// ===== PODACI =====
+// Svaka klasa je jedan objekat. Za novu klasu: dodaj objekat u CLASSES sa istim poljima i postavi ready:true.
+const SHARED = {
+  gloss: [
+    ['Skill gem', 'Aktivna veština (napad, magija, buff). U PoE2 se veštine dobijaju iz <span class="en">Uncut Skill Gem</span> kamenja: ti biraš koju veštinu ćeš "iseći" iz njega.'],
+    ['Support gem', 'Pasivni dodatak koji ubaciš u slot veštine da bi je pojačao (više projektila, veći damage, brži napad...). Dobijaju se iz <span class="en">Uncut Support Gem</span>.'],
+    ['Spirit', 'Poseban resurs koji "rezervišu" trajni efekti: Herald veštine, aure, minioni. Imaš ga malo na početku, a više dobijaš kroz quest nagrade i opremu.'],
+    ['Passive tree', 'Ogromno stablo pasivnih veština. Svaki nivo daje 1 poen, a neki questovi daju dodatne. Pogrešne poene možeš vratiti za <span class="en">Gold</span>.'],
+    ['Ascendancy', 'Specijalizacija tvoje klase (za Rangera: Deadeye ili Pathfinder). Otključava se kroz <span class="en">Trial</span> izazove i daje najjače bonuse u igri.'],
+    ['Resistances', 'Otpornost na Fire, Cold, Lightning i Chaos damage. Kasnije u kampanji igra ti trajno smanjuje otpornosti, pa ih moraš nadoknaditi opremom. Cilj je 75% za Fire/Cold/Lightning.'],
+    ['Orb of Transmutation / Augmentation', 'Najosnovnija currency: Transmutation pretvara običan (beli) item u magični (plavi), Augmentation mu dodaje još jedan modifikator.'],
+    ['Regal Orb', 'Pretvara magični (plavi) item u retki (žuti) i dodaje mu novi modifikator.'],
+    ['Exalted Orb', 'Dodaje novi nasumični modifikator retkom (žutom) itemu. Ujedno glavna "valuta" za trgovinu u ranoj fazi.'],
+    ['Chaos Orb', 'Menja jedan nasumični modifikator na retkom itemu drugim.'],
+    ['Divine Orb', 'Ponovo "baca" brojeve na modifikatorima. Vrlo vredna, nikad je ne prodaji vendoru.'],
+    ['Waystone', 'Predmet koji otvara mape u endgame-u. Viši tier = teži i isplativiji sadržaj.'],
+    ['Atlas', 'Endgame mapa sveta na kojoj se krećeš od čvora do čvora koristeći Waystone. Otključava se posle kampanje.'],
+    ['Flask', 'Napitci za Life i Manu. Pune se ubijanjem neprijatelja i pri odmoru u gradu ili kod checkpointa.']
+  ]
+};
+
+const CLASSES = [
+  {
+    id:'ranger', name:'Ranger', ready:true,
+    title:'Ranger: vodič za potpune početnike',
+    lead:'Sve što ti treba za prve sate u Path of Exile 2: šta Ranger radi, koji build da igraš, kako da pređeš kampanju i koje greške da izbegneš.',
+    intro:{
+      text:[
+        'Ranger je <b>Dexterity</b> klasa koja se bori lukom sa distance. Igraš "kite" stilom: stalno se krećeš, napadaš i izbegavaš udarce, umesto da stojiš i primaš damage. Veštine sa lukom pokrivaju sve elemente: munje, led, otrov i čist fizički damage.',
+        'Za početnike je Ranger jedan od najboljih izbora: čišćenje ekrana je brzo, a pošto napadaš izdaleka, greške u pozicioniranju se manje kažnjavaju nego kod melee klasa.'
+      ],
+      plus:['Brzo čišćenje grupa neprijatelja','Bezbednija igra sa distance','Puno veština za luk od samog starta','Obe ascendancy klase su jake i jednostavne'],
+      minus:['Malo Life-a i odbrane na početku','Moraš se stalno kretati, stajanje u mestu je opasno','Zavisi od dobrog luka, slab luk znači slab damage','Teški bossovi kažnjavaju ako ne koristiš dodge roll']
+    },
+    asc:[
+      {n:'Deadeye', rec:true, d:'Specijalista za projektile i brzinu. Dobija dodatne projektile, jače <span class="en">Mark</span> veštine i <span class="en">Tailwind</span>, efekat koji ti postepeno povećava brzinu kretanja i akcija.', why:'Najbolji izbor za početnike: jednostavno pojačava ono što već radiš (pucaš više strela, brže). Većina vodiča za leveling ide na Deadeye.'},
+      {n:'Pathfinder', rec:false, d:'Specijalista za otrov (<span class="en">Poison</span>) i flaskove. Koristi <span class="en">Concoction</span> veštine koje troše flask naboje za napade, i može da napada u pokretu sa manjim usporavanjem.', why:'Odličan za build sa otrovom i za igrače koji žele više preživljavanja kroz flaskove. Malo složeniji za razumevanje.'}
+    ],
+    ascHow:'Prvu ascendancy otključavaš u <b>Act 2</b>: pobedi bossa <span class="en">Balbala</span> u <span class="en">Traitor\'s Passage</span>, odnesi <span class="en">Balbala\'s Barya</span> kod NPC-ja Zarka i karavanom idi na <span class="en">Trial of the Sekhemas</span>. Prvi završeni sprat daje izbor klase i 2 ascendancy poena. Alternativa je <span class="en">Trial of Chaos</span> u Act 3 (posle bossa Xyclucian u <span class="en">Chimeral Wetlands</span>). Ukupno ima 8 ascendancy poena.',
+    build:{
+      name:'Lightning Arrow Deadeye',
+      why:'Najčešća preporuka za prvi lik: dostupan od nivoa 1, ne zahteva skupu opremu, a munje lepo čiste grupe neprijatelja i usput ih "šokiraju" (primaju više damage-a).',
+      skills:[
+        ['Lightning Arrow','Glavni napad. Strela udara metu i munja skače na okolne neprijatelje.'],
+        ['Lightning Rod','Strela koja ostavlja gromobran u zemlji. Postavi ga pa pucaj Lightning Arrow kroz zonu za dodatni damage.'],
+        ['Escape Shot','Skok unazad uz hladni udarac. Tvoje "bežanje" kad te neprijatelji opkole.'],
+        ['Herald of Thunder','Trajni buff (troši Spirit): kad ubiješ šokiranog neprijatelja, munje udaraju okolo.'],
+        ['Kasnije: Ice Shot / Barrage / Tornado Shot','Kako napreduješ dobijaš jače veštine. Mnogi igrači prelaze na Ice Shot ili dodaju Barrage za bossove; Tornado Shot dolazi oko nivoa 40.']
+      ],
+      supports:'Za glavni napad biraj supportove koji daju <b>više projektila</b>, <b>chain/pierce</b> (strela pogađa više meta) i <b>dodatni elementalni damage</b>. Za Lightning Rod i bossove biraj supportove za <b>damage protiv jedne mete</b>. Tačni nazivi i nivoi se menjaju po patchu, pa uporedi sa aktuelnim build vodičem iz sekcije Linkovi.',
+      phases:[
+        ['Act 1–3','Uzmi čvorove za <b>projectile damage</b> i <b>Dexterity</b> najbliže startu. Pokupi prve klastere za <b>maximum Life</b>. Ne skreći daleko po stablu.'],
+        ['Act 4–6','Idi ka <b>elemental/lightning damage</b> klasterima, <b>attack speed</b> i čvorovima koji daju <b>Evasion</b>. Sve vreme dodaj Life gde je usput.'],
+        ['Endgame','Tada pravi pravi build: uzmi keystone i čvorove iz vodiča po izboru. Respec je jeftin na niskim nivoima, pa slobodno ispravljaj greške.']
+      ],
+      prio:[['Damage na luku',100],['Maximum Life',85],['Resistances (do 75%)',80],['Movement speed na čizmama',70],['Evasion',55],['Dexterity',45],['Mana regen / leech',35]],
+      rot:['Postavi <b>Lightning Rod</b> na grupu ili bossa.','Pucaj <b>Lightning Arrow</b> u zonu gromobrana.','Ako se neprijatelji približe: <b>Escape Shot</b> ili dodge roll, pa nastavi.','Herald of Thunder radi sam, samo ga drži uključenog.']
+    },
+    acts:[
+      {n:'Act 1', boss:'Count Geonor (krajnji boss)', tips:['Navikni se na dodge roll od prvog minuta.','Pokupi sve Uncut Skill Gem i odmah napravi Lightning Arrow i Lightning Rod.','Bossovi imaju jasne napade sa najavom: posmatraj animaciju pre udarca.'], check:['Napravio sam Lightning Arrow i Lightning Rod','Uzeo sam prve Life čvorove na stablu','Pobedio Count Geonor-a']},
+      {n:'Act 2', boss:'Balbala (ascendancy), Jamanra (krajnji boss)', tips:['Pobedi Balbalu i odmah uradi <b>Trial of the Sekhemas</b>: ascendancy je ogroman skok u snazi.','Pustinja ima mnogo neprijatelja sa elementalnim damage-om: počni da paziš na resistances.'], check:['Pobedio sam Balbalu','Završio prvi sprat Trial of the Sekhemas','Izabrao Deadeye ascendancy','Pobedio Jamanru']},
+      {n:'Act 3', boss:'Xyclucian (Trial of Chaos), Doryani (krajnji boss)', tips:['Džungla ima mnogo otrova i chaos damage-a: ne stoj u zelenim baricama.','Ako ti Sekhemas trial ide teško, Trial of Chaos je druga opcija za sledeće ascendancy poene.'], check:['Pobedio sam Xyclucian-a','Resistances su mi bar 50% ili više','Pobedio krajnjeg bossa Act 3']},
+      {n:'Act 4', boss:'Krajnji boss akta', tips:['Proveri resistances posle svakog zahvata opreme.','Sada je pravo vreme da zameniš luk: traži luk sa visokim fizičkim ili lightning damage-om.'], check:['Zamenio sam luk boljim','Life mi je preko otprilike 1000 (proveri u Character prozoru)','Završio Act 4']},
+      {n:'Act 5', boss:'Novo u 1.0 (Oriath)', tips:['Act 5 i 6 su novi u 1.0 i zamenili su stare Interlude delove.','Čitaj quest tekst: neki questovi daju trajne bonuse (passive poene ili resistance).'], check:['Pokupio sam sve quest nagrade sa passive poenima','Završio Act 5']},
+      {n:'Act 6', boss:'Krajnji boss kampanje', tips:['Pred kraj kampanje imaš kaznu na resistances: popravi ih na 75% pre ulaska u mape.','Posle kampanje otvara se Atlas i endgame sa Waystone-ovima.'], check:['Resistances su na 75% (Fire/Cold/Lightning)','Potrošio sve ascendancy poene koje sam dobio','Završio kampanju i otvorio Atlas']}
+    ],
+    gear:[
+      ['Šta podizati','Sve <b>retke (žute)</b> iteme na početku, plus <b>sve currency</b> (orbove), Uncut gem kamenje i <b>Waystone</b>. Bele i plave iteme podiži samo ako su luk ili čizme sa movement speed-om.'],
+      ['Dobar luk','Gledaj <b>DPS</b> broj u opisu luka i uporedi ga sa trenutnim. Najbitniji modifikatori: <b>% increased Physical Damage</b>, <b>Adds X to Y Lightning/Physical Damage</b>, <b>Attack Speed</b>, <b>+ level of Projectile Skills</b>.'],
+      ['Kada menjati','Kad god nađeš luk sa vidljivo većim DPS-om. Ostalu opremu menjaj kada nova daje više Life-a ili popravlja resistances koje ti fale.'],
+      ['Currency na početku','Koristi Transmutation i Augmentation na lukove i bitne iteme. <b>Ne troši</b> Exalted i Divine na leveling opremu, čuvaj ih za endgame ili trgovinu.'],
+      ['Loot filter','Instaliraj <b>NeverSink</b> filter preko FilterBlade sajta. Krije smeće i ističe vredne stvari, pa ne gubiš vreme podižući sve.']
+    ],
+    mistakes:[
+      'Ignorisanje <b>resistances</b>: u kasnijim aktima umireš od jednog udarca.',
+      'Ne koristiš <b>dodge roll</b> (Space): to je tvoja glavna odbrana.',
+      'Rasipanje passive poena po celom stablu umesto ciljanog puta.',
+      'Zadržavanje starog luka predugo: luk je izvor skoro sveg damage-a.',
+      'Prodavanje <b>Exalted</b> ili <b>Divine Orb</b> vendoru.',
+      'Uzimanje samo damage čvorova bez <b>Life</b>-a.',
+      'Stajanje u mestu tokom boss borbe.',
+      'Preskakanje <b>ascendancy</b> triala: to je najveće pojačanje u kampanji.',
+      'Igranje bez loot filtera i podizanje svega.',
+      'Prekomplikovan build za prvi lik: drži se jednog vodiča.'
+    ],
+    combat:[
+      ['Pozicioniranje','Drži razdaljinu i napadaj sa ivice ekrana. Ne ulazi u sredinu grupe; neka neprijatelji dođu u tvoju liniju vatre.'],
+      ['Dodge roll','Space je kratak "nepobediv" skok. Koristi ga za izbegavanje velikih, najavljenih udaraca, ne nasumično.'],
+      ['Flaskovi','Life flask pij <b>ranije</b>, ne na 10% Life-a; napitak leči postepeno. Flaskovi se pune ubijanjem neprijatelja.'],
+      ['Bossovi','Uči napade: svaki ima animaciju pre udarca. Puni Lightning Rod, pucaj, pa se pomeri. Kruži oko bossa umesto da bežiš u ćošak.'],
+      ['Checkpoints','Po mapi postoje checkpointi: posle smrti se vraćaš tamo. Smrt u kampanji nema veliku kaznu, pa slobodno uči kroz pokušaje.']
+    ]
+  },
+  {
+    id:'witch', name:'Witch', ready:true,
+    title:'Witch: vodič za potpune početnike',
+    lead:'Prvi koraci sa Witch klasom u Path of Exile 2: magija koja truje i razara neprijatelje iz daljine, minioni kao štit i plan kako bezbedno preći kampanju.',
+    intro:{
+      text:[
+        'Witch je <b>Intelligence</b> klasa koja koristi magiju (<span class="en">spells</span>) i minione. Oružje je <b>wand</b>, <b>staff</b> ili <b>sceptre</b>, a odbranu čini pre svega <b>Energy Shield</b>: plavi štit iznad Life-a koji se sam obnavlja kada neko vreme ne primaš udarce.',
+        'Witch ima tri pravca: <b>chaos</b> magija koja nanosi damage tokom vremena (<span class="en">damage over time</span>), <b>minioni</b> koji se bore umesto tebe i <b>vatra/krv</b> preko ascendancy klasa. Za početnike je chaos magija najjednostavnija: baciš spell, on se širi sam od sebe i ti se pomeraš dalje.'
+      ],
+      plus:['Neprijatelji umiru dok se ti povlačiš: damage radi i kad ne gađaš','Minioni privlače pažnju i štite te','Energy Shield se sam regeneriše','Tri različite ascendancy klase za različite stilove'],
+      minus:['Vrlo krhka na početku: malo Life-a i oklopa','Damage tokom vremena deluje sporo protiv bossova','Mana problemi ako bacaš previše spellova','Slabiji wand znači osetno slabiji damage']
+    },
+    asc:[
+      {n:'Lich', rec:true, d:'Specijalista za <b>chaos</b> magiju, kletve (<span class="en">Curses</span>) i <b>Energy Shield</b>. Pojačava tvoje spellove i odbranu kroz ES.', why:'Najčešća preporuka za početnički chaos build (Essence Drain + Contagion). Jednostavan, siguran stil igre bez potrebe za kritičnim udarcima.'},
+      {n:'Infernalist', rec:false, d:'Specijalista za <b>vatru</b> i <b>minione</b>. Dobija demonskog psa (<span class="en">Infernal Hound</span>) i mehaniku <span class="en">Infernal Flame</span>, gde rizikuješ sopstvenu sigurnost za veći damage.', why:'Najbolji izbor ako želiš da igraš sa minionima (summoner) ili fire spellovima. Brzo čisti kampanju.'},
+      {n:'Blood Mage', rec:false, d:'Specijalista za <b>magiju krvi</b>: spellovi koriste Life, a jači su kritični udarci i Life leech. U verziji 1.0 je dobio rework.', why:'Za igrače koji vole rizik i kritične udarce. Za prvi lik nije preporuka jer se posle reworka još ne zna dobro koliko je jak.'}
+    ],
+    ascHow:'Isto kao za sve klase: u <b>Act 2</b> pobedi <span class="en">Balbala</span> u <span class="en">Traitor\'s Passage</span>, odnesi <span class="en">Balbala\'s Barya</span> kod NPC-ja Zarka i idi na <span class="en">Trial of the Sekhemas</span>. Prvi završeni sprat daje izbor klase i 2 ascendancy poena. Alternativa je <span class="en">Trial of Chaos</span> u Act 3, posle bossa Xyclucian. Ukupno ima 8 ascendancy poena. Witch je krhka, pa u Sekhemas trialu pazi na "honour" (dodatni štit tokom triala): izbegavaj nepotrebne udarce.',
+    build:{
+      name:'Essence Drain + Contagion Lich',
+      why:'Najpopularniji početnički Witch build. Contagion zarazi grupu i širi se kada neprijatelj umre, a Essence Drain nanosi veliki chaos damage tokom vremena i leči te. Ne treba ti skupa oprema ni kritični udarci.',
+      skills:[
+        ['Contagion','Baci na grupu: neprijatelji primaju chaos damage, a kad zaraženi umre, zaraza prelazi na okolne.'],
+        ['Essence Drain','Projektil koji nanosi jak chaos damage tokom vremena. Glavni izvor damage-a protiv jakih neprijatelja i bossova.'],
+        ['Chaos Bolt (sa wanda)','Wand daje osnovni napad. Koristi ga na prvim nivoima dok ne dobiješ Contagion i Essence Drain.'],
+        ['Skeletal minioni','Jedan ili dva kostura kao štit: neprijatelji napadaju njih umesto tebe. Ne moraju da nanose damage.'],
+        ['Despair','Kletva (curse) koja smanjuje chaos otpornost neprijatelja, pa Essence Drain i Contagion jače udaraju. Kasnije se može staviti u trajnu auru preko Spirit-a.']
+      ],
+      supports:'Za Essence Drain i Contagion biraj supportove koji daju <b>više chaos damage-a</b>, <b>duže trajanje efekta</b> i <b>brže bacanje</b> (cast speed). Za kostur biraj supportove za <b>više Life-a minionima</b>. Tačni nazivi supportova se menjaju po patchu, pa ih uporedi sa aktuelnim vodičem iz sekcije Linkovi.',
+      phases:[
+        ['Act 1–3','Uzmi čvorove za <b>spell damage</b> i <b>chaos damage</b> blizu starta, kao i prve klastere za <b>Energy Shield</b> i <b>maximum Life</b>.'],
+        ['Act 4–6','Idi ka <b>damage over time</b> i <b>cast speed</b> čvorovima. Nastavi sa ES/Life čvorovima i uzmi <b>mana regeneration</b> ako ti mana nestaje.'],
+        ['Endgame','Izaberi detaljan Lich vodič za 1.0 i ispravi stablo. Respec je jeftin na niskim nivoima, pa slobodno ispravljaj.']
+      ],
+      prio:[['+ nivo spell/chaos veština (wand, focus)',100],['Energy Shield i maximum Life',85],['Resistances (do 75%)',80],['Cast speed',65],['Movement speed na čizmama',60],['Chaos / spell damage',55],['Mana regeneration',45]],
+      rot:['Baci <b>Contagion</b> na grupu i nastavi da se krećeš.','Na jake neprijatelje i bossove: <b>Despair</b>, pa 2–3 puta <b>Essence Drain</b>.','Ponovo baci Contagion kad efekat istekne.','Drži kostur između sebe i neprijatelja; ako umre, odmah ga ponovo prizovi.']
+    },
+    acts:[
+      {n:'Act 1', boss:'Count Geonor (krajnji boss)', tips:['Na početku koristi Chaos Bolt sa wanda i odmah prizovi kostur kao štit.','Napravi Contagion i Essence Drain čim nađeš Uncut Skill Gem odgovarajućeg nivoa.','Witch je krhka: dodge roll i kretanje su ti važniji nego bilo kojoj drugoj klasi.'], check:['Prizvao sam kostura kao štit','Napravio Contagion i Essence Drain','Pobedio Count Geonor-a']},
+      {n:'Act 2', boss:'Balbala (ascendancy), Jamanra (krajnji boss)', tips:['Pobedi Balbalu i uradi <b>Trial of the Sekhemas</b> što pre.','Izaberi <b>Lich</b> za ovaj build.','Pustinja ima mnogo elementalnog damage-a: počni da skupljaš resistances.'], check:['Pobedio sam Balbalu','Završio prvi sprat Trial of the Sekhemas','Izabrao Lich ascendancy','Pobedio Jamanru']},
+      {n:'Act 3', boss:'Xyclucian (Trial of Chaos), Doryani (krajnji boss)', tips:['Dodaj kletvu <b>Despair</b> ako je još nemaš.','Ne stoj u zelenim baricama otrova; Energy Shield ne štiti uvek od chaos damage-a.'], check:['Koristim Despair na bossove','Resistances su mi bar 50% ili više','Pobedio krajnjeg bossa Act 3']},
+      {n:'Act 4', boss:'Krajnji boss akta', tips:['Sada je vreme za bolji wand ili focus sa <b>+ nivoom spell veština</b>.','Ako ti stalno fali mana, dodaj mana regen na opremi ili stablu.'], check:['Zamenio sam wand boljim','Energy Shield + Life su mi zajedno preko otprilike 1000','Završio Act 4']},
+      {n:'Act 5', boss:'Novo u 1.0 (Oriath)', tips:['Act 5 i 6 su novi u 1.0 i zamenili su stare Interlude delove.','Čitaj quest tekst: neki questovi daju trajne bonuse, a Spirit iz questova ti treba za aure.'], check:['Pokupio sam sve quest nagrade sa passive poenima','Završio Act 5']},
+      {n:'Act 6', boss:'Krajnji boss kampanje', tips:['Pred kraj kampanje imaš kaznu na resistances: popravi ih na 75% pre ulaska u mape.','Posle kampanje otvara se Atlas i endgame sa Waystone-ovima.'], check:['Resistances su na 75% (Fire/Cold/Lightning)','Potrošio sve ascendancy poene koje sam dobio','Završio kampanju i otvorio Atlas']}
+    ],
+    gear:[
+      ['Šta podizati','Sve <b>retke (žute)</b> iteme, <b>sve currency</b> (orbove), Uncut gem kamenje i <b>Waystone</b>. Bele i plave iteme podiži samo ako su wand, focus ili čizme sa movement speed-om.'],
+      ['Dobar wand ili focus','Najbitniji modifikator je <b>+ level of all Spell Skills</b> (ili Chaos Spell Skills). Zatim <b>% increased Spell Damage</b>, <b>Cast Speed</b> i <b>Chaos Damage</b>. Jedan nivo više na veštinama vredi više od mnogo drugih stvari.'],
+      ['Odbrana','Witch nosi Intelligence opremu sa <b>Energy Shield</b>-om. Kombinuj ES i Life, i ne zaboravi resistances.'],
+      ['Currency na početku','Koristi Transmutation i Augmentation na wand i bitne iteme. <b>Ne troši</b> Exalted i Divine na leveling opremu, čuvaj ih za endgame ili trgovinu.'],
+      ['Loot filter','Instaliraj <b>NeverSink</b> filter preko FilterBlade sajta. Krije smeće i ističe vredne stvari.']
+    ],
+    mistakes:[
+      'Ignorisanje <b>resistances</b>: u kasnijim aktima umireš od jednog udarca.',
+      'Stajanje u mestu dok bacaš spellove: baci i odmah se pomeri.',
+      'Zaboravljen <b>kostur kao štit</b>: bez njega te sve napada direktno.',
+      'Previše spellova odjednom pa <b>nestane mane</b> usred borbe.',
+      'Zadržavanje starog wanda: <b>+ nivo veština</b> je ogroman skok u damage-u.',
+      'Samo damage čvorovi bez <b>Energy Shield</b>-a i Life-a.',
+      'Bacanje Contagion-a na jednog bossa bez Essence Drain-a: Contagion je za grupe.',
+      'Prodavanje <b>Exalted</b> ili <b>Divine Orb</b> vendoru.',
+      'Preskakanje <b>ascendancy</b> triala: to je najveće pojačanje u kampanji.',
+      'Prekomplikovan build za prvi lik: drži se jednog vodiča.'
+    ],
+    combat:[
+      ['Bacaj pa beži','Contagion i Essence Drain rade i kad ne gađaš. Baci ih i odmah se povuci; neka damage tokom vremena uradi posao.'],
+      ['Energy Shield','ES se obnavlja tek kada kratko vreme ne primaš damage. Kada ti ES padne, odmakni se na sekundu umesto da nastaviš borbu.'],
+      ['Minioni kao štit','Kostur ne mora da ubija: njegova uloga je da neprijatelji gube vreme na njega.'],
+      ['Bossovi','Despair, pa Essence Drain 2–3 puta, pa se pomeri dok efekat traje. Ponavljaj, ne stoj ispred bossa.'],
+      ['Flaskovi','Life flask pij ranije, ne na 10% Life-a. Mana flask drži pri ruci tokom boss borbi.']
+    ]
+  },
+  ...['Warrior','Huntress','Sorceress','Monk','Mercenary','Druid','Duelist','Shadow'].map(n=>({id:n.toLowerCase(),name:n,ready:false}))
+];
+
+const LINKS = [
+  ['Zvanični sajt','https://www.pathofexile.com/','Patch notes, vesti i forum'],
+  ['PoE2 Wiki','https://www.poe2wiki.net/','Detaljna enciklopedija igre'],
+  ['poe2db','https://poe2db.tw/','Baza veština, itema i modifikatora'],
+  ['poe.ninja','https://poe.ninja/poe2/builds','Šta igraju drugi igrači i cene'],
+  ['Maxroll','https://maxroll.gg/poe2','Build vodiči i passive tree planer'],
+  ['Mobalytics','https://mobalytics.gg/poe-2','Leveling vodiči (npr. Fubgun, Guythatdies)'],
+  ['FilterBlade','https://www.filterblade.xyz/?game=Poe2','NeverSink loot filter, podešavanje'],
+  ['Path of Building 2','https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2','Planiranje i proračun builda']
+];
+
+// ===== RENDER =====
+const $ = s => document.querySelector(s);
+const STORE = 'poe2-vodic-checks';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e) {} };
+
+function render(id) {
+const C = CLASSES.find(c => c.id === id && c.ready) || CLASSES[0];
+try { localStorage.setItem('poe2-vodic-class', C.id); } catch(e) {}
+$('#title').textContent = C.title;
+$('#lead').textContent = C.lead;
+document.querySelectorAll('.art').forEach(s => { s.hidden = s.dataset.c !== C.id; });
+$('#picker').innerHTML = CLASSES.map(c => c.ready
+  ? `<button data-c="${c.id}" aria-pressed="${c.id === C.id}">${c.name}</button>`
+  : `<button disabled aria-pressed="false">${c.name}<small>uskoro</small></button>`
+).join('');
+
+const sec = (id, title, html) => `<section id="${id}"><div class="wrap"><h2>${title}</h2>${html}</div></section>`;
+const box = (cls, head, txt) => `<div class="box ${cls}"><b>${head}</b>${txt}</div>`;
+
+const S = [];
+S.push(['uvod','Uvod', `
+  ${C.intro.text.map(t => `<p>${t}</p>`).join('')}
+  <div class="pm">
+    <div class="card"><h3>Prednosti</h3><ul class="plus">${C.intro.plus.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="card"><h3>Mane</h3><ul class="minus">${C.intro.minus.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  </div>`]);
+
+S.push(['ascendancy','Ascendancy klase', `
+  <div class="grid">${C.asc.map(a => `<div class="card"><h3>${a.n}${a.rec ? '<span class="tag">preporuka</span>' : ''}</h3><p>${a.d}</p><p><b>Za koga:</b> ${a.why}</p></div>`).join('')}</div>
+  ${box('tip','Kako se otključava', C.ascHow)}`]);
+
+S.push(['pojmovi','Osnovni pojmovi', `<dl class="gloss">${SHARED.gloss.map(([t,d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`]);
+
+const B = C.build;
+S.push(['build',`Build: ${B.name}`, `
+  <p>${B.why}</p>
+  <h3>Veštine</h3>
+  <div class="grid">${B.skills.map(([n,d]) => `<div class="card"><b class="en">${n}</b><p style="margin:.4em 0 0">${d}</p></div>`).join('')}</div>
+  ${box('check','Support gemovi', B.supports)}
+  <h3 style="margin-top:32px">Passive tree po fazama</h3>
+  <div class="steps">${B.phases.map(([n,d]) => `<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join('')}</div>
+  <h3 style="margin-top:32px">Prioritet statova na opremi</h3>
+  <div class="prio">${B.prio.map(([n,v]) => `<div><span>${n}</span><i style="width:${v}%"></i></div>`).join('')}</div>
+  <h3 style="margin-top:32px">Rotacija u borbi</h3>
+  <ol>${B.rot.map(r => `<li>${r}</li>`).join('')}</ol>
+  ${box('warn','Pažnja', 'Ovo je jednostavan početnički plan, ne endgame build. Kada završiš kampanju, izaberi detaljan vodič sa Maxroll ili Mobalytics koji je označen za verziju 1.0.')}`]);
+
+S.push(['aktovi','Leveling po aktovima', `
+  <p>Klikni na akt da ga otvoriš. Štikliranje se pamti u tvom pregledaču.</p>
+  <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+  ${C.acts.map((a,i) => `<details ${i === 0 ? 'open' : ''}>
+    <summary><h3>${a.n}</h3><span class="prog" id="p${i}"></span></summary>
+    <div class="dbody">
+      <p><b>Bossovi:</b> ${a.boss}</p>
+      <ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+      ${a.check.map((c,j) => { const k = `${C.id}-${i}-${j}`; return `<label class="ck"><input type="checkbox" data-k="${k}" data-a="${i}" ${saved[k] ? 'checked' : ''}><span>${c}</span></label>`; }).join('')}
+    </div></details>`).join('')}
+  <button class="btn" id="reset">Poništi checklistu</button>
+  ${box('check','Proveri u igri', 'Imena bossova u Act 4–6 nisu navedena jer je kampanja proširena u verziji 1.0, a izvori se još ne slažu u detaljima.')}`]);
+
+S.push(['oprema','Oprema i loot', `<div class="grid">${C.gear.map(([n,d]) => `<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join('')}</div>
+  ${box('tip','Savet', 'Pritisni Alt da vidiš nazive svih itema na zemlji. Pritisni Alt dok držiš miš na itemu da vidiš tier modifikatora.')}`]);
+
+S.push(['greske','Česte greške početnika', `<ol class="mist">${C.mistakes.map(m => `<li>${m}</li>`).join('')}</ol>`]);
+
+S.push(['borba','Saveti za borbu', `<div class="grid">${C.combat.map(([n,d]) => `<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join('')}</div>`]);
+
+S.push(['linkovi','Korisni linkovi', `<div class="links">${LINKS.map(([n,u,d]) => `<a href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`]);
+
+$('#content').innerHTML = S.map(([id,t,h]) => sec(id,t,h)).join('');
+$('#toc').innerHTML = S.map(([id,t]) => `<a href="#${id}">${t.replace(/^Build:.*/,'Build')}</a>`).join('');
+
+// checklist
+const boxes = [...document.querySelectorAll('.ck input')];
+const upd = () => {
+  C.acts.forEach((a,i) => {
+    const bs = boxes.filter(b => b.dataset.a == i);
+    $('#p'+i).textContent = `${bs.filter(b => b.checked).length} / ${bs.length}`;
+  });
+  $('#pbar').style.width = (boxes.filter(b => b.checked).length / boxes.length * 100) + '%';
+};
+boxes.forEach(b => b.addEventListener('change', () => { saved[b.dataset.k] = b.checked; save(); upd(); }));
+$('#reset').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; saved[b.dataset.k] = false; }); save(); upd(); });
+upd();
+links = [...document.querySelectorAll('#toc a')];
+navObs.disconnect();
+document.querySelectorAll('main section').forEach(s => navObs.observe(s));
+}
+
+// active section in nav
+let links = [];
+const navObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => {
+      const on = l.getAttribute('href') === '#' + e.target.id;
+      l.classList.toggle('on', on);
+      if (on) l.scrollIntoView({block:'nearest', inline:'nearest'});
+    });
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+
+// izbor klase: #ranger / #witch u adresi, inače poslednja izabrana
+const ids = CLASSES.filter(c => c.ready).map(c => c.id);
+const fromHash = () => { const h = location.hash.slice(1); return ids.includes(h) ? h : null; };
+let start = fromHash();
+if (!start) { try { start = localStorage.getItem('poe2-vodic-class'); } catch(e) {} }
+render(start);
+$('#picker').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (b) location.hash = b.dataset.c;
+});
+addEventListener('hashchange', () => { const h = fromHash(); if (h) render(h); });
+
+// back to top
+const top = $('#top');
+addEventListener('scroll', () => top.classList.toggle('show', scrollY > 600), {passive:true});
+top.addEventListener('click', () => scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+}
+</script>
+</body>
+</html>
