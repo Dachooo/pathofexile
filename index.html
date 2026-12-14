@@ -101,6 +101,11 @@ details[open] summary::after{content:"–"}
 .ck input:checked+span{color:var(--mute);text-decoration:line-through}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 20px;max-width:760px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+h4{font:700 16px "Source Sans 3",sans-serif;color:var(--gold);margin:18px 0 6px}
+.skip{border-left:3px solid var(--gold);padding:2px 0 4px 14px;margin:16px 0}
+.rw{font-style:normal;font-weight:700;color:var(--tip)}
+.unc{font-style:normal;font-size:13px;color:var(--ember);border:1px solid rgba(224,112,74,.5);border-radius:6px;padding:0 6px;white-space:nowrap}
+.pick{background:rgba(210,171,98,.08);border-radius:8px;padding:10px 12px;margin:10px 0 0;font-size:16px}
 .btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
 
 ol.mist{counter-reset:m;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
@@ -224,6 +229,50 @@ const SHARED = {
     ['Atlas', 'Endgame mapa sveta na kojoj se krećeš od čvora do čvora koristeći Waystone. Otključava se posle kampanje.'],
     ['Flask', 'Napitci za Life i Manu. Pune se ubijanjem neprijatelja i pri odmoru u gradu ili kod checkpointa.']
   ]
+};
+
+// Trajne nagrade iz kampanje (iste za sve klase). [zona, šta uraditi, nagrada, nesigurno?]
+const SKIP = [
+  [['Clearfell','Ubij <span class="en">Beira of the Rotten Pack</span>','+10% Cold res'],
+   ['Hunting Grounds','Ubij <span class="en">The Crowbell</span>','+2 passive poena'],
+   ['Ogham Farmlands','Nađi <span class="en">Una\'s Lute</span> i vrati ga Uni','+2 passive poena'],
+   ['Freythorn','Aktiviraj 3 Ritual oltara i ubij <span class="en">The King in the Mists</span>','+30 Spirit i Uncut Spirit Gem'],
+   ['Ogham Manor','Na oltaru probudi <span class="en">Candlemass</span>','+20 maximum Life']],
+  [['Keth','Ubij <span class="en">Kabala, Constrictor Queen</span>','+2 passive poena'],
+   ['Valley of the Titans','Postavi oba relikta (iz Keth i Bone Pits) na oltar','+1 Charm slot i bonus po izboru (može da se menja)'],
+   ['Deshar','Nađi <span class="en">Final Letter</span> i odnesi je Shambrinu','+2 passive poena'],
+   ['Spires of Deshar','Klikni svetilište <span class="en">Sisters of Garukhan</span>','+10% Lightning res']],
+  [['Jungle Ruins','Ubij <span class="en">Mighty Silverfist</span>','+2 passive poena'],
+   ['The Azak Bog','Ubij <span class="en">Ignagduk, the Bog Witch</span>','+30 Spirit i Uncut Spirit Gem'],
+   ['Venom Crypts','Odnesi <span class="en">Venom Vial</span> NPC-ju Servi','Trajni izbor: Stun threshold, Ailment threshold ili Mana regen'],
+   ['Jiquani\'s Machinarium','Stavi <span class="en">Small Soul Core</span> u bočni oltar i ubij <span class="en">Blackjaw</span>','+10% Fire res'],
+   ['Aggorat','Ubijaj neprijatelje dok ne padne <span class="en">Sacrificial Heart</span>, pa ga žrtvuj na oltaru','+2 passive poena']],
+  [['Journey\'s End','Ubij <span class="en">Omniphobia, Fear Manifest</span>','+2 passive poena'],
+   ['Eye of Hinekora','Oda poštovanje u <span class="en">Silent Hall</span>','+5% maximum Mana'],
+   ['Halls of the Dead','Završi sva tri Karui testa (tetovaže)','Svaki: +5 atributa ili +5% res (trajni izbor)'],
+   ['Trial of the Ancestors','Ubij <span class="en">Yama the White</span> i razgovaraj sa Hinekorom','+2 passive poena'],
+   ['Abandoned Prison','Pronađi <span class="en">Goddess of Justice</span>','+30% Life ili Mana recovery iz flaskova (može da se menja)'],
+   ['Whakapanu Island','Ubij <span class="en">Great White One</span> i odnesi peraje Kaimani','Trajni izbor bonusa za odbranu']],
+  [['The Cisterns','Uništi gnezda bubašvaba (<span class="en">Roach Nests</span>) i iskoristi <span class="en">Mysterious Vial</span>','+5% maximum Life'],
+   ['The Grand Arena','Ubij <span class="en">Thrax</span>','+2 passive poena'],
+   ['Den of Pleasure','Ubij <span class="en">Armando, the Showman</span>','+2 passive poena'],
+   ['Blighted Crypt','Uništi <span class="en">Heart of the Blight</span> i iskoristi <span class="en">Gemcrust Skull</span>','+40 Spirit'],
+   ['Estate of the High Templar','Pročitaj knjigu u biblioteci','+5% Chaos res',1],
+   ['Act 5 (pecanje)','Upecaj ribu','+1 passive poen',1]],
+  [['Oriana\'s Dream','Ubij <span class="en">Oriana, the Fractured</span>','+2 passive poena'],
+   ['Kraj kampanje','Još jedna nagrada od +2: izvori navode ili razgovor sa Doryanijem u <span class="en">Ziggurat Refuge</span>, ili bossa <span class="en">The Beast</span> u <span class="en">Nexus of Nightmare</span>','+2 passive poena',1]]
+];
+
+// Preporučeni izbor kod nagrada gde biraš, po klasi (indeks akta -> tekst)
+const PICKS = {
+  ranger: {
+    2:'<b>Venom Vial:</b> uzmi Mana regen ako ti često nestaje mane, inače Stun threshold.',
+    3:'<b>Karui testovi:</b> uzmi +5% res tamo gde ti fali, a ako su resistances već popravljeni, uzmi Dexterity. <b>Goddess of Justice:</b> Life recovery. <b>Whakapanu:</b> opcija koja pojačava Evasion.'
+  },
+  witch: {
+    2:'<b>Venom Vial:</b> Mana regen. Witch stalno baca spellove i mana joj najčešće fali.',
+    3:'<b>Karui testovi:</b> uzmi +5% res tamo gde ti fali, inače Intelligence. <b>Goddess of Justice:</b> Life recovery, a Mana ako ti mana i dalje fali. <b>Whakapanu:</b> opcija koja pojačava Energy Shield.'
+  }
 };
 
 const CLASSES = [
@@ -441,10 +490,15 @@ S.push(['aktovi','Leveling po aktovima', `
     <div class="dbody">
       <p><b>Bossovi:</b> ${a.boss}</p>
       <ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+      ${SKIP[i] ? `<div class="skip"><h4>Ne preskači: trajne nagrade</h4>
+        ${SKIP[i].map(([z,w,r,u],j) => { const k = `${C.id}-s${i}-${j}`; return `<label class="ck"><input type="checkbox" data-k="${k}" data-a="${i}" ${saved[k] ? 'checked' : ''}><span><b>${z}:</b> ${w} <em class="rw">${r}</em>${u ? ' <em class="unc">proveri u igri</em>' : ''}</span></label>`; }).join('')}
+        ${(PICKS[C.id] || {})[i] ? `<p class="pick">Preporuka za ${C.name}: ${PICKS[C.id][i]}</p>` : ''}
+      </div><h4>Napredak</h4>` : ''}
       ${a.check.map((c,j) => { const k = `${C.id}-${i}-${j}`; return `<label class="ck"><input type="checkbox" data-k="${k}" data-a="${i}" ${saved[k] ? 'checked' : ''}><span>${c}</span></label>`; }).join('')}
     </div></details>`).join('')}
   <button class="btn" id="reset">Poništi checklistu</button>
-  ${box('check','Proveri u igri', 'Imena bossova u Act 4–6 nisu navedena jer je kampanja proširena u verziji 1.0, a izvori se još ne slažu u detaljima.')}`]);
+  ${box('tip','Ukupno iz kampanje', 'Oko <b>24–25 passive poena</b>, <b>+100 Spirit</b>, <b>+10% Fire, Cold i Lightning res</b>, plus Life i Mana bonusi. U chatu u igri ukucaj <b>/passives</b> da vidiš koliko si poena iz questova pokupio.')}
+  ${box('check','Proveri u igri', 'Stavke označene sa "proveri u igri" navodi samo jedan izvor ili se izvori ne slažu. Kampanja je proširena u verziji 1.0, pa se detalji još utvrđuju.')}`]);
 
 S.push(['oprema','Oprema i loot', `<div class="grid">${C.gear.map(([n,d]) => `<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join('')}</div>
   ${box('tip','Savet', 'Pritisni Alt da vidiš nazive svih itema na zemlji. Pritisni Alt dok držiš miš na itemu da vidiš tier modifikatora.')}`]);
